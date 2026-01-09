@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #050505;
+            --card-bg: #101010;
+            --neon-cyan: #00f3ff;
+            --neon-pink: #bc13fe;
+            --text-color: #ffffff;
+            --text-gray: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- UTILITIES --- */
+        .neon-text {
+            color: var(--text-color);
+            text-shadow: 0 0 5px var(--neon-cyan), 0 0 10px var(--neon-cyan);
+        }
+        .highlight { color: var(--neon-cyan); }
+        .pink { color: var(--neon-pink); }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background: rgba(5, 5, 5, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+        }
+
+        .logo {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 1rem;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        /* --- HERO SECTION (Updated for Image) --- */
+        .hero {
+            min-height: 90vh; /* Adjusted height */
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* Side by side layout */
+            padding: 50px 10%;
+            background: radial-gradient(circle at top right, rgba(188, 19, 254, 0.1), transparent 40%);
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h3 {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            margin-bottom: 30px;
+        }
+
+        /* Profile Image Styles */
+        .hero-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-pic {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            object-fit: cover; /* Ensures image doesn't stretch */
+            border: 3px solid var(--neon-cyan);
+            /* The NEON GLOW effect around image */
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.3),
+                        inset 0 0 20px rgba(0, 243, 255, 0.3);
+            animation: floating 4s ease-in-out infinite;
+        }
+        
+        /* Floating Animation */
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 5px;
+            font-family: 'Fira Code', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        .btn:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        /* --- ABOUT & SKILLS SECTION --- */
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+        
+        .section-title span {
+            border-bottom: 3px solid var(--neon-pink);
+        }
+
+        .about-container {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .about-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            flex: 1 1 300px; /* Responsive flex */
+            max-width: 500px;
+            transition: 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 15px rgba(188, 19, 254, 0.2);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--neon-cyan);
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-family: 'Fira Code', monospace;
+            border: 1px solid var(--neon-cyan);
+            font-size: 0.9rem;
+        }
+
+        /* --- CONTACT SECTION (Working Links) --- */
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .social-icon {
+            font-size: 2.5rem;
+            color: var(--text-gray);
+            transition: 0.3s;
+            text-decoration: none; /* Remove underline from links */
+        }
+
+        .social-icon:hover {
+            color: var(--neon-cyan);
+            transform: scale(1.1) translateY(-5px);
+            text-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--card-bg);
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            font-family: 'Fira Code', monospace;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .hero { 
+                flex-direction: column-reverse; /* Image on top in mobile */
+                text-align: center;
+                padding-top: 40px;
+                gap: 30px;
+            }
+             .hero-content h1 { font-size: 2.8rem; }
+            .profile-pic { width: 250px; height: 250px; }
+            nav { padding: 20px 5%; }
+            .nav-links { display: none; } /* Simplified menu for demo */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo neon-text">&lt;My Portfolio/&gt;</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h3>Hello, I am</h3>
+            <h1><span class="highlight">[Isra Memon]</span></h1>
+            <h3>I am a <span class="typing-text pink"></span></h3>
+            <p style="color: #ccc; max-width: 500px; margin-bottom: 30px;">
+                Passionate about building highly interactive web applications and solving complex algorithms. Transforming ideas into neon-lit reality.
+            </p>
+            <a href="#contact" class="btn">Hire Me</a>
+        </div>
+        
+        <div class="hero-image-container">
+             <img src="pic.jpeg" alt="My Profile Picture" class="profile-pic">
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title"><span>About Me</span></h2>
+        <div class="about-container">
+            <div class="about-card">
+                <h3 class="highlight" style="margin-bottom: 15px;">Who am I?</h3>
+                <p>I am a Software Engineering Student passionate about Data Structures, Algorithms, and Modern Web Development. I love creating systems that are not only functional but visually stunning.</p>
+                <br>
+                <p><strong class="pink">Education:</strong> BS Software Engineering</p>
+                <p><strong class="pink">Location:</strong> Pakistan</p>
+            </div>
+
+            <div class="about-card" id="skills">
+                <h3 class="highlight" style="margin-bottom: 15px;">Tech Stack</h3>
+                <div class="skills-grid">
+                    <span class="skill-tag">Java (DSA)</span>
+                    <span class="skill-tag">HTML5/CSS3</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">React.js</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">Git/GitHub</span>
+                    <span class="skill-tag">Python</span>
+                     <span class="skill-tag">C++</span>
+                      <span class="skill-tag">OOP</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title"><span>Get In Touch</span></h2>
+        <div style="text-align: center; color: #ccc;">
+            <p>Have a project in mind or want to discuss algorithms?</p>
+            <p>Feel free to reach out via the platforms below!</p>
+        </div>
+        
+        <div class="contact-methods">
+            <a href="https://www.linkedin.com/in/isra-memon-32429033b/" target="_blank" class="social-icon">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            
+           <a href="https://mail.google.com/mail/?view=cm&fs=1&to=itsisra.offical@gmail.com" target="_blank" class="social-icon">
+         <i class="fas fa-envelope"></i>
+            </a>
+
+             <a href="https://wa.me/923XXXXXXXXX" target="_blank" class="social-icon">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed & Built by [Isra Memon] | 2026</p>
+    </footer>
+
+    <script>
+        const textElement = document.querySelector('.typing-text');
+        // APNE TITLES YAHAN ADD/REMOVE KAREIN
+        const titles = ["Software Engineer", "Java Developer", "Web Designer", "Creative Thinker"];
+        let titleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentTitle = titles[titleIndex];
+            if (isDeleting) {
+                textElement.textContent = currentTitle.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentTitle.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            if (!isDeleting && charIndex === currentTitle.length) {
+                isDeleting = true;
+                setTimeout(type, 2000); 
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                titleIndex = (titleIndex + 1) % titles.length;
+                setTimeout(type, 500); 
+            } else {
+                setTimeout(type, isDeleting ? 100 : 150);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', type);
+    </script>
+</body>
+</html>
